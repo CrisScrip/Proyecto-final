@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Adris Proyect F!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="start-screen"> 
+            <h1 id="pregunta">¡Adri! Tengo una pregunta importante para ti... ¿Me aceptas una salida?</h1>
+            <div class="botones">
+                <button id="yes-btn">SÍ</button>
+                <button id="no-btn">NO</button>
+            </div>
+        </div>
+        
+        <div id="info-screen" class="hidden">
+            <h2 class="titulo-juego">¡Felicidades, Adri!</h2>
+            <p class="texto-juego">Antes de mi recompensa, resuelve este pequeño reto:</p>
+            
+            <div class="reglas-juego">
+                <img src="Ositos.gif" alt="Osos tiernos" width="150">
+                <h3>Detalles del juego ❤️</h3>
+                <p>Jugarás un lindo juego de laberinto. ¡Llega al final para obtener tu recompensa!</p>
+                <p><strong>Recompensa:</strong> Un dulce beso 😚</p>
+                <p><strong>Cómo jugar:</strong> Usa las teclas de flecha o desliza el dedo en el móvil para moverte.</p>
+                
+                <button id="start-game-btn">Iniciar juego ❤️</button>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="hidden">
+            <div class="game-content-wrapper"> 
+                <canvas id="mazeCanvas"></canvas>
+                
+                <div id="controls">
+                    <button data-dir="up">↑</button>
+                    <div>
+                        <button data-dir="left">←</button>
+                        <button data-dir="down">↓</button>
+                        <button data-dir="right">→</button>
+                    </div>
+                </div>
+            </div> 
+        </div>
+
+        <div id="win-message" class="hidden">
+            <div class="dialogue-box">
+                <img id="chat-img" src="shoulderLevel.png" alt="Personaje hablando">
+                <p id="dialogue"></p>
+                <button id="next-btn">Siguiente</button>
+                <button id="restart-btn" class="hidden">¡Reiniciar!</button>
+            </div>
+        </div>
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

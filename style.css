@@ -1,0 +1,212 @@
+/* 1. Estilos Generales y Fondo */
+body {
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Fondo rosa pastel */
+    background: #ffe6eb; 
+    /* Fuente general para el texto normal */
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    /* Evita el scroll global */
+    overflow: hidden; 
+}
+
+/* 2. Contenedor Principal (Tarjeta) */
+.container {
+    background-color: #ffffff;
+    padding: 60px 80px; 
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); 
+    border: 1px solid #f0f0f0; 
+    max-width: 680px; 
+    width: 90%; 
+    position: relative; 
+    z-index: 10; 
+    min-height: 400px; 
+    /* CORRECCIÓN: Evita el desbordamiento de corazones o laberinto fuera de la tarjeta */
+    overflow: hidden; 
+}
+
+/* CLASE VITAL: Asegura que el contenido se oculte */
+.hidden {
+    display: none !important;
+}
+
+/* 3. Estilo de la Pregunta Inicial (start-screen) */
+#pregunta {
+    color: #cc3366; 
+    margin-bottom: 40px;
+    font-size: 2.5em;
+    font-family: 'Dancing Script', cursive; 
+    line-height: 1.2;
+}
+
+.botones {
+    margin-top: 30px;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    height: 50px; 
+    position: relative; 
+}
+
+.botones button {
+    padding: 15px 35px; 
+    border: none;
+    border-radius: 50px; 
+    font-size: 1.2em;
+    font-weight: 600; 
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    margin: 0 15px; 
+}
+
+#yes-btn { 
+    background-color: #5cb85c; 
+    color: white;
+}
+
+#no-btn { 
+    background-color: #d9534f;
+    color: white;
+    position: relative; 
+}
+
+
+/* 4. Estilos de la PANTALLA DE INFORMACIÓN (info-screen) */
+.titulo-juego {
+    color: #cc3366;
+    /* FUENTE CAMBIADA A Dancing Script */
+    font-family: 'Dancing Script', cursive;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.texto-juego {
+    color: #555;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+}
+
+.reglas-juego {
+    padding: 20px;
+    border: 2px dashed #ffc0cb;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.reglas-juego img {
+    width: 150px;
+    border-radius: 10px;
+    display: block; 
+    margin: 0 auto 15px auto;
+}
+
+#start-game-btn {
+    padding: 10px 25px;
+    background-color: #ff4081; 
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* 5. Estilos de la PANTALLA DE JUEGO Y CONTROLES */
+/* CORRECCIÓN: Contenedor de la pantalla del juego para asegurar que no desborde */
+#game-screen {
+    overflow: hidden; 
+    width: 100%;
+}
+
+.game-content-wrapper {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    width: 100%; 
+}
+
+#mazeCanvas {
+    display: block; 
+    margin: 0px auto 20px auto; 
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid #ffc0cb; 
+    max-width: 600px; 
+    max-height: 600px;
+}
+
+#controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+#controls button {
+    padding: 10px;
+    margin: 5px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #ffb6c1; 
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 6. Estilos de la PANTALLA DE VICTORIA */
+#win-message {
+    padding: 20px;
+    background: #fff;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.dialogue-box img {
+    width: 100px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+#dialogue {
+    color: #cc3366;
+    font-size: 2em;
+    /* FUENTE CAMBIADA A Dancing Script */
+    font-family: 'Dancing Script', cursive;
+}
+
+#next-btn, #restart-btn {
+    padding: 10px 25px;
+    background-color: #ff4081; 
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 15px;
+}
+
+
+/* Animación de Corazones Flotantes */
+.heart-animation {
+    position: fixed;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 1; 
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(0.5); 
+        opacity: 0;
+    }
+}
